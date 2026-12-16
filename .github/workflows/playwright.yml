@@ -13,6 +13,10 @@ jobs:
   playwright-tests:
     runs-on: ubuntu-latest
 
+    env:
+      PTA_Email_Address: ${{ secrets.PTA_Email_Address }}
+      PTA_PASSWORD: ${{ secrets.PTA_PASSWORD }}
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7

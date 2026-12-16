@@ -1,0 +1,49 @@
+name: run saucedemo
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout repo
+      uses: actions/checkout@v4
+
+    - name: setup-python
+      uses: actions/checkout@v5
+      with:
+        python-version: "3.12"
+
+    - name: install dependencies
+      run:
+       pip install -r requirements.txt
+
+    - name: install browsers
+      run:
+        playwright install --with-deps
+
+    - name: html reports
+      run:
+        -n auto
+        --tracing retain-on-failure \
+        --screenshots retain-on-failure \
+        --output test-results \
+        --video retain-on-failure \
+        --html = reports/report.html --self-contained.html
+
+
+
+
+
+
+
+
+

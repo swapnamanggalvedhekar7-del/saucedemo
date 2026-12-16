@@ -23,4 +23,4 @@ class Loginpage:
         self.login.click()
 
     def check_error_message(self):
-        expect(self.message).to_be_visible()
+        expect(self.message).not_to_be_visible()

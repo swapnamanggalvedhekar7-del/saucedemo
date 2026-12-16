@@ -2,18 +2,16 @@ from pages.loginpage import Loginpage
 from utils import jsonreader
 import pytest
 
-login_data = []
-validjsondata = jsonreader.read_json("valid_credentials.json")
-for data in validjsondata:
-    login_data.append((data["Email_Address"],data["Password"]))
+from utils.config import Config
 
+config = Config()
 login_invaliddata = []
 invalidjsondata = jsonreader.read_json("invalid_credentiuals.json")
 for data in invalidjsondata:
     login_invaliddata.append((data["Email_Address"],data["Password"]))
 
 
-@pytest.mark.parametrize("email_address,password",login_data)
+@pytest.mark.parametrize("email_address,password",[(config.PTA_Email_Address,config.PTA_Password)])
 def test_login_with_valid_crdentials(page, email_address,password):
     loginpage = Loginpage(page)
     loginpage.launch_url()
